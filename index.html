@@ -3,180 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTML Tags Demo</title>
+  <title>Food Database</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f5f5;
+      padding: 2rem;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 1.25rem;
+    }
+    .card-body h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      text-transform: capitalize;
+    }
+    .card-body p {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+    .card-body .label {
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+    .badge.veg {
+      background: #d4edda;
+      color: #155724;
+    }
+    .badge.non-veg {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
 </head>
 <body>
+  <h1> Food Database</h1>
+  <div class="grid" id="foodGrid"></div>
 
-  <header>
-    <h1>HTML Tags Demo</h1>
-    <nav>
-      <ul>
-        <li><a href="#text">Text</a></li>
-        <li><a href="#lists">Lists</a></li>
-        <li><a href="#media-section">Links &amp; Media</a></li>
-        <li><a href="#tables">Tables</a></li>
-        <li><a href="#forms">Forms</a></li>
-      </ul>
-    </nav>
-  </header>
+  <script>
+    const foodDatabase = [
+      { id: 1,  name: "pizza",    cuisine: "Italian",     origin: "Italy",         vegetarian: false,
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&h=300&fit=crop" },
+      { id: 2,  name: "Malatang", cuisine: "Chinese",     origin: "China",         vegetarian: false,
+        image: "https://images.unsplash.com/photo-1666278172017-ad93e14c329d?w=400&h=300&fit=crop" },
+      { id: 3,  name: "Pad Thai", cuisine: "Thai",        origin: "Thailand",      vegetarian: false,
+        image: "https://images.unsplash.com/photo-1559314809-0d155014e29e?w=400&h=300&fit=crop" },
+      { id: 4,  name: "Burger",   cuisine: "American",    origin: "United States", vegetarian: false,
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" },
+      { id: 5,  name: "Sushi",    cuisine: "Japanese",    origin: "Japan",         vegetarian: false,
+        image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=400&h=300&fit=crop" },
+      { id: 6,  name: "Medovik",  cuisine: "Russian",     origin: "Russia",        vegetarian: true,
+        image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=400&h=300&fit=crop" }
+    ];
 
-  <main>
+    const grid = document.getElementById('foodGrid');
 
-    <section id="intro">
-      <h2>Introduction</h2>
-      <p>This page demonstrates commonly used <strong>HTML tags</strong>. It is built with <em>semantic HTML</em> so it is readable and accessible on any device.</p>
-      <p>Use the navigation above to jump to different sections.</p>
-      <hr>
-    </section>
+    foodDatabase.forEach(food => {
+      const card = document.createElement('div');
+      card.className = 'card';
 
-    <article id="text">
-      <h2>Text Elements</h2>
+      const vegLabel = food.vegetarian ? 'Vegetarian' : 'Non-Vegetarian';
+      const vegClass = food.vegetarian ? 'veg' : 'non-veg';
 
-      <h3>Headings</h3>
-      <h1>Heading 1</h1>
-      <h2>Heading 2</h2>
-      <h3>Heading 3</h3>
-      <h4>Heading 4</h4>
-      <h5>Heading 5</h5>
-      <h6>Heading 6</h6>
+      card.innerHTML = `
+        <img src="${food.image}" alt="${food.name}" loading="lazy">
+        <div class="card-body">
+          <h2>${food.name}</h2>
+          <p><span class="label">Cuisine:</span> ${food.cuisine}</p>
+          <p><span class="label">Origin:</span> ${food.origin}</p>
+          <span class="badge ${vegClass}">${vegLabel}</span>
+        </div>
+      `;
 
-      <h3>Inline Text</h3>
-      <p>
-        <strong>Strong text</strong>,
-        <em>emphasized text</em>,
-        <small>small text</small>,
-        and <code>inline code</code>.
-      </p>
-
-      <h3>Preformatted Text</h3>
-      <pre>Line 1
-Line 2
-Line 3</pre>
-
-      <h3>Blockquote</h3>
-      <blockquote cite="#">
-        <p>This is a blockquote. It can be used to quote external sources.</p>
-      </blockquote>
-
-      <p>Line with a<br>line break.</p>
-    </article>
-
-    <section id="lists">
-      <h2>Lists</h2>
-
-      <h3>Ordered List</h3>
-      <ol>
-        <li>First item</li>
-        <li>Second item</li>
-        <li>Third item</li>
-      </ol>
-
-      <h3>Unordered List</h3>
-      <ul>
-        <li>Apple</li>
-        <li>Banana</li>
-        <li>Cherry</li>
-      </ul>
-
-      <h3>Description List</h3>
-      <dl>
-        <dt>HTML</dt>
-        <dd>HyperText Markup Language</dd>
-        <dt>CSS</dt>
-        <dd>Cascading Style Sheets</dd>
-      </dl>
-    </section>
-
-    <section id="media-section">
-      <h2>Links and Images</h2>
-
-      <h3>Links</h3>
-      <p>Visit <a href="https://developer.mozilla.org">MDN Web Docs</a> to learn more about HTML.</p>
-
-      <h3>Image with Figure</h3>
-      <figure>
-        <img src="https://placehold.co/600x400" alt="A placeholder image showing a 600 by 400 rectangle">
-        <figcaption>A placeholder image with a caption.</figcaption>
-      </figure>
-
-      <h3>Audio</h3>
-      <audio controls>
-        <source src="placeholder-audio.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-      </audio>
-
-      <h3>Video</h3>
-      <video controls width="400">
-        <source src="placeholder-video.mp4" type="video/mp4">
-        Your browser does not support the video element.
-      </video>
-    </section>
-
-    <section id="tables">
-      <h2>Table</h2>
-      <table>
-        <caption>Sample Schedule</caption>
-        <thead>
-          <tr>
-            <th>Day</th>
-            <th>Topic</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Monday</td>
-            <td>HTML Basics</td>
-          </tr>
-          <tr>
-            <td>Wednesday</td>
-            <td>CSS Basics</td>
-          </tr>
-          <tr>
-            <td>Friday</td>
-            <td>Review</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="forms">
-      <h2>Form</h2>
-      <form>
-        <fieldset>
-          <legend>Contact Form</legend>
-
-          <label for="name">Name:</label>
-          <input type="text" id="name" name="name">
-
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email">
-
-          <label for="topic">Topic:</label>
-          <select id="topic" name="topic">
-            <option value="html">HTML</option>
-            <option value="css">CSS</option>
-            <option value="js">JavaScript</option>
-          </select>
-
-          <label for="message">Message:</label>
-          <textarea id="message" name="message" rows="4"></textarea>
-
-          <button type="submit">Send</button>
-        </fieldset>
-      </form>
-    </section>
-
-    <aside>
-      <h2>Aside Notes</h2>
-      <p>This sidebar content is wrapped in an <code>&lt;aside&gt;</code> tag. It can hold supplementary information, tips, or related links.</p>
-      <small>Tip: Use your browser's developer tools to inspect this page's HTML.</small>
-    </aside>
-
-  </main>
-
-  <footer>
-    <p>&copy; 2026 HTML Tags Demo. Built with HTML only.</p>
-  </footer>
-
+      grid.appendChild(card);
+    });
+  </script>
 </body>
 </html>
