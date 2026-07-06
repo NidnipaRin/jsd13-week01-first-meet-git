@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fine Jewelry Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #c8a66b;
+      --gold-light: #e8d5b0;
+      --cream: #faf8f5;
+      --charcoal: #2c2c2c;
+      --text: #4a4a4a;
+      --border: #e0d6c8;
+      --white: #ffffff;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 50%, #1a1a1a 100%);
+      color: var(--white);
+      padding: 40px 24px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '✦';
+      font-size: 14px;
+      color: var(--gold);
+      position: absolute;
+      bottom: 40px;
+      letter-spacing: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      max-width: 600px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 16px 40px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .btn--solid {
+      background: var(--gold);
+      color: var(--charcoal);
+    }
+
+    .btn--solid:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    /* SECTION */
+    .section {
+      padding: 100px 0;
+    }
+
+    .section__title {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .section__subtitle {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #888;
+      max-width: 520px;
+      margin: 0 auto 64px;
+    }
+
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px auto 40px;
+    }
+
+    /* BRAND STORY */
+    .story {
+      background: var(--white);
+    }
+
+    .story__content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .story__content p {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      line-height: 1.9;
+    }
+
+    .story__content p:first-of-type::first-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.6rem;
+      float: left;
+      line-height: 1;
+      margin: 6px 12px 0 0;
+      color: var(--gold);
+    }
+
+    /* PRODUCT GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--white);
+      text-align: center;
+      padding: 48px 32px 40px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    }
+
+    .card__icon {
+      font-size: 2.4rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .card__category {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .card__name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card__desc {
+      font-size: 0.92rem;
+      color: #777;
+      line-height: 1.8;
+    }
+
+    /* TABLE */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    thead {
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    th {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 18px 20px;
+      text-align: left;
+    }
+
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f9f6f0;
+    }
+
+    td:first-child {
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    /* FORM */
+    .form-section {
+      background: var(--white);
+    }
+
+    .form {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .form__group {
+      margin-bottom: 24px;
+    }
+
+    .form__label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .form__input,
+    .form__select,
+    .form__textarea {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      color: var(--charcoal);
+      transition: border-color 0.2s;
+    }
+
+    .form__input:focus,
+    .form__select:focus,
+    .form__textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .form__textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .radio-group input[type="radio"] {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+    }
+
+    .form__submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 0.85rem;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 48px 24px;
+      font-size: 0.85rem;
+    }
+
+    .footer__links {
+      margin-bottom: 16px;
+    }
+
+    .footer__links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+      margin: 0 16px;
+      transition: color 0.2s;
+    }
+
+    .footer__links a:hover {
+      color: var(--gold);
+    }
+
+    .footer__divider {
+      width: 32px;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      margin: 16px auto;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .section { padding: 60px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .radio-group { flex-direction: column; }
+      th, td { padding: 12px 14px; font-size: 0.82rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- A: HERO -->
+  <section class="hero" id="home">
+    <h1>Timeless Elegance, <em>Crafted for Eternity</em></h1>
+    <p>Discover a world of bespoke fine jewelry where master craftsmanship meets rare, ethically sourced gemstones.</p>
+    <a href="#collection" class="btn">Explore the Collection</a>
+  </section>
+
+  <!-- B: BRAND STORY -->
+  <section class="section story" id="story">
+    <div class="container">
+      <h2 class="section__title">The Art of Bespoke Craftsmanship</h2>
+      <div class="divider"></div>
+      <div class="story__content">
+        <p>Every piece of fine jewelry tells a story. From the initial hand-drawn sketch to the meticulous setting of each brilliant-cut gemstone, our dedication to perfection ensures that your jewelry remains an heirloom for generations.</p>
+        <p>We combine heritage design techniques with contemporary aesthetics, creating a harmonious balance between classic luxury and modern sophistication.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- C: CURATED COLLECTION -->
+  <section class="section" id="collection">
+    <div class="container">
+      <h2 class="section__title">Curated Collection</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Each piece selected for its exceptional beauty and uncompromising quality.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="card__icon">&#9670;</span>
+          <p class="card__category">Rings</p>
+          <h3 class="card__name">The Aurora Diamond Ring</h3>
+          <p class="card__desc">A stunning 2-carat oval-cut centerpiece diamond, flanked by pavé-set brilliant diamonds on a 18k white gold band.</p>
+        </div>
+        <div class="card">
+          <span class="card__icon">&#9679;</span>
+          <p class="card__category">Necklaces</p>
+          <h3 class="card__name">Sapphire Cascade Pendant</h3>
+          <p class="card__desc">A deep royal blue pear-shaped sapphire suspended from a delicate platinum chain, accented by marquise-cut diamonds.</p>
+        </div>
+        <div class="card">
+          <span class="card__icon">&#9702;</span>
+          <p class="card__category">Earrings</p>
+          <h3 class="card__name">Celestial Pearl Earrings</h3>
+          <p class="card__desc">A matching pair of flawless South Sea pearls dangling gracefully from geometric 18k yellow gold studs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- D: SPECIFICATIONS TABLE -->
+  <section class="section story" id="materials">
+    <div class="container">
+      <h2 class="section__title">Specifications &amp; Materials</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Every material is hand-selected for its purity, beauty, and ethical origin.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Material Type</th>
+              <th>Standard Fineness</th>
+              <th>Primary Gemstones Used</th>
+              <th>Ethical Sourcing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Platinum</td>
+              <td>PT950 (95% Pure)</td>
+              <td>White Diamonds, Sapphires</td>
+              <td>Conflict-Free / Kimberly Process</td>
+            </tr>
+            <tr>
+              <td>White Gold</td>
+              <td>18K (75% Gold)</td>
+              <td>Emeralds, Rubies</td>
+              <td>Responsible Jewellery Council (RJC)</td>
+            </tr>
+            <tr>
+              <td>Yellow Gold</td>
+              <td>18K (75% Gold)</td>
+              <td>South Sea Pearls</td>
+              <td>Certified Eco-Friendly Mining</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- E: BESPOKE INQUIRY FORM -->
+  <section class="section form-section" id="inquiry">
+    <div class="container">
+      <h2 class="section__title">Request a Private Consultation</h2>
+      <div class="divider"></div>
+      <p class="section__subtitle">Let us bring your vision to life. Share your preferences and our artisans will craft something extraordinary.</p>
+      <form class="form">
+        <div class="form__group">
+          <label class="form__label" for="name">Full Name</label>
+          <input class="form__input" type="text" id="name" name="name" placeholder="Your full name" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="email">Email Address</label>
+          <input class="form__input" type="email" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="jewelry-type">Preferred Jewelry Type</label>
+          <select class="form__select" id="jewelry-type" name="jewelry-type">
+            <option value="">Select one</option>
+            <option value="rings">Rings</option>
+            <option value="necklaces">Necklaces</option>
+            <option value="earrings">Earrings</option>
+            <option value="custom">Custom Bespoke</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label class="form__label">Budget Range</label>
+          <div class="radio-group">
+            <label><input type="radio" name="budget" value="under-5000"> Under $5,000</label>
+            <label><input type="radio" name="budget" value="5000-20000"> $5,000 – $20,000</label>
+            <label><input type="radio" name="budget" value="20000-plus"> $20,000+</label>
+          </div>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="notes">Design Notes / Message</label>
+          <textarea class="form__textarea" id="notes" name="notes" placeholder="Describe your vision, preferred stones, or any special requests..."></textarea>
+        </div>
+        <button class="btn btn--solid form__submit" type="submit">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- F: FOOTER -->
+  <footer class="footer">
+    <div class="footer__links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="footer__divider"></div>
+    <p>&copy; 2026 Fine Jewelry Atelier. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
